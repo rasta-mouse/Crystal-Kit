@@ -79,7 +79,7 @@ void dprintf(char * format, ...);
  */
 typedef void (*PICOMAIN_FUNC)(char * arg);
 
-PICOMAIN_FUNC PicoGetExport(char * src, char * base, int tag);
+PICOMAIN_FUNC PicoGetExport(char * src, char * base, DWORD ror13hash);
 PICOMAIN_FUNC PicoEntryPoint(char * src, char * base);
 int PicoCodeSize(char * src);
 int PicoDataSize(char * src);
