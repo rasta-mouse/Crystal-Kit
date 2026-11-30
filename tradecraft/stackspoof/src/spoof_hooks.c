@@ -2,9 +2,7 @@
 #include <windows.h>
 #include <wininet.h>
 #include <combaseapi.h>
-#include <windns.h>
 #include "spoof.h"
-#include "tcg.h"
 
 DECLSPEC_IMPORT BOOL      WINAPI ADVAPI32$AdjustTokenPrivileges( HANDLE, BOOL, PTOKEN_PRIVILEGES, DWORD, PTOKEN_PRIVILEGES, PDWORD );
 DECLSPEC_IMPORT BOOL      WINAPI ADVAPI32$DuplicateTokenEx( HANDLE, DWORD, LPSECURITY_ATTRIBUTES, SECURITY_IMPERSONATION_LEVEL, TOKEN_TYPE, PHANDLE );

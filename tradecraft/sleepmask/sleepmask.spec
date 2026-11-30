@@ -16,14 +16,26 @@ hooks.x64:
     
     exportfunc "setupMemory" "__tag_setupMemory"
 
-    addhook  "KERNEL32$ExitThread"
-    addhook  "KERNEL32$HeapAlloc"
-    addhook  "KERNEL32$HeapFree"
-    addhook  "KERNEL32$HeapReAlloc"
-    addhook  "KERNEL32$Sleep"
+    addhook "KERNEL32$CreateProcessA"
+    attach  "KERNEL32$CreateProcessA" "_CreateProcessA_Mask"
+
+    addhook "KERNEL32$ExitThread"
+    attach  "KERNEL32$ExitThread" "_ExitThread_Mask"
     
-    attach  "KERNEL32$ExitThread"  "_ExitThread_Mask"
-    attach  "KERNEL32$HeapAlloc"   "_HeapAlloc_Mask"
-    attach  "KERNEL32$HeapFree"    "_HeapFree_Mask"
+    addhook "KERNEL32$HeapAlloc"
+    attach  "KERNEL32$HeapAlloc" "_HeapAlloc_Mask"
+    
+    addhook "KERNEL32$HeapFree"
+    attach  "KERNEL32$HeapFree" "_HeapFree_Mask"
+    
+    addhook "KERNEL32$HeapReAlloc"
     attach  "KERNEL32$HeapReAlloc" "_HeapReAlloc_Mask"
-    attach  "KERNEL32$Sleep"       "_Sleep_Mask"
+    
+    addhook "KERNEL32$Sleep"
+    attach  "KERNEL32$Sleep" "_Sleep_Mask"
+
+    addhook "WININET$InternetConnectA"
+    attach "WININET$InternetConnectA" "_InternetConnectA_Mask"
+
+    addhook "WININET$InternetOpenA"
+    attach "WININET$InternetOpenA" "_InternetOpenA_Mask"

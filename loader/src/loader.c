@@ -147,6 +147,7 @@ void go( PVOID args )
 
     /* alloc new memory */
     char* dll_dst = KERNEL32$VirtualAlloc( NULL, SizeOfDLL( &dll_data ), MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE );
+    dprintf( "dll_dst -> 0x%p\n", dll_dst );
 
     /* load it */
     LoadDLL( &dll_data, dll_src, dll_dst );

@@ -20,6 +20,7 @@ x64:
     load "bin/loader.x64.o"
         .initpic
 
+        resolve "%transforms"
         foreach %transforms : call %_ "init"
 
         push $DLL
@@ -27,6 +28,7 @@ x64:
             prepend "length"
             link "dll"
 
+        resolve "%hooks"
         foreach %hooks: call %_ "setup"
 
         load "bin/pico.x64.o"
@@ -41,4 +43,4 @@ x64:
         prepend "length"
         link "pico"
 
-        export
+    export
